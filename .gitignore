@@ -1,0 +1,13 @@
+.venv-dev/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+data/raw/*
+!data/raw/.gitkeep
+data/processed/
+artifacts/
+mlruns/
+reports/runs/
+*.egg-info/
+
