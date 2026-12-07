@@ -42,7 +42,16 @@ class Tracker:
         path = Path(path)
         self.payload["artifacts"].append(str(path))
         if self.run:
-            self._mlflow.log_artifact(str(path))
+            try:
+                self._mlflow.log_artifact(str(path))
+            except OSError as exc:
+                # Some mounted volumes reject copy2/copy metadata operations even
+                # though normal file writes work. Keep the local artifact and the
+                # MLflow run rather than converting successful training to failure.
+                self.payload.setdefault("warnings", []).append(
+                    f"MLflow artifact copy skipped for {path}: {exc}"
+                )
+                self._mlflow.set_tag("artifact_copy_status", "skipped_filesystem_permission")
 
     def close(self) -> dict:
         if self.run:

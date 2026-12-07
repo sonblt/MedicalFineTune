@@ -10,4 +10,6 @@ peft==0.17.1
 accelerate==1.10.1
 bitsandbytes==0.46.1
 mlflow==3.4.0
+# MLflow 3.4 imports a pool class removed in SQLAlchemy 2.1.
+sqlalchemy<2.1,>=1.4
 
