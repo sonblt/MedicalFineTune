@@ -14,7 +14,7 @@ model:
   revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
   tokenizer_revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
   device: auto
-  max_length: 768
+  max_length: 1024
   max_new_tokens: 256
   lora:
     r: 8
