@@ -10,4 +10,4 @@ artifacts/
 mlruns/
 reports/runs/
 *.egg-info/
-
+*.md
