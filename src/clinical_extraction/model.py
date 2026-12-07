@@ -31,7 +31,6 @@ def _configure_model_cache() -> None:
     cache = Path("artifacts/hf_cache").resolve()
     cache.mkdir(parents=True, exist_ok=True)
     os.environ.setdefault("HF_HOME", str(cache))
-    os.environ.setdefault("TRANSFORMERS_CACHE", str(cache / "transformers"))
     # Xet can be unreliable in restricted notebook/network sandboxes; the
     # standard Hub transfer is slower but resumable and easier to diagnose.
     os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
@@ -141,8 +140,8 @@ def _encoded_example(record, tokenizer, system_prompt: str, max_length: int):
         prompt_messages + [assistant], tokenize=True, add_generation_prompt=False, return_tensors="pt"
     )
     # Transformers 4 returned a tensor here; newer versions return a BatchEncoding.
-    prompt_ids = prompt_batch["input_ids"][0] if hasattr(prompt_batch, "__getitem__") and "input_ids" in prompt_batch else prompt_batch[0]
-    full_ids = full_batch["input_ids"][0] if hasattr(full_batch, "__getitem__") and "input_ids" in full_batch else full_batch[0]
+    prompt_ids = prompt_batch["input_ids"][0] if hasattr(prompt_batch, "keys") else prompt_batch[0]
+    full_ids = full_batch["input_ids"][0] if hasattr(full_batch, "keys") else full_batch[0]
     prompt_len = int(prompt_ids.shape[0])
     if full_ids[:prompt_len].tolist() != prompt_ids.tolist():
         raise TrainingUnavailable("chat template did not preserve the prompt prefix")
@@ -285,7 +284,7 @@ def generate(bundle: ModelBundle, note: str, system_prompt: str, max_new_tokens:
     input_batch = bundle.tokenizer.apply_chat_template(
         messages, tokenize=True, add_generation_prompt=True, return_tensors="pt"
     )
-    inputs = input_batch["input_ids"] if hasattr(input_batch, "__getitem__") and "input_ids" in input_batch else input_batch
+    inputs = input_batch["input_ids"] if hasattr(input_batch, "keys") else input_batch
     inputs = inputs.to(bundle.model.device)
     with torch.no_grad():
         output = bundle.model.generate(
