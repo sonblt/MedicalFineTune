@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clinical-llm-extraction"
+version = "0.1.0"
+description = "Source-aware clinical medication attribute extraction with PEFT fine-tuning."
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "pydantic>=2,<3",
+  "PyYAML>=6,<7",
+]
+
+[project.optional-dependencies]
+api = ["fastapi>=0.115", "uvicorn>=0.34"]
+dev = ["pytest>=9", "ruff>=0.9"]
+train = ["torch", "transformers", "peft", "accelerate", "mlflow"]
+
+[project.scripts]
+clinical-extraction = "clinical_extraction.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+

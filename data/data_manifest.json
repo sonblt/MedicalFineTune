@@ -1,0 +1,32 @@
+{
+  "source": "glaucoma",
+  "source_url": "https://github.com/jche253/Glaucoma_Med_Dataset",
+  "source_license": "BSD-3-Clause (as distributed by the source repository)",
+  "source_commit": "15e67ea86ed0678425ec0948032f3fe9f77f30db",
+  "task_profile": "medication_attributes_v1",
+  "seed": 42,
+  "conversion_policy": "unique normalized note match; omit multi-drug rows because source has no relation IDs; map DOSAGE/STRENGTH to dose",
+  "source_report": {
+    "skipped": {
+      "invalid_json": 9,
+      "unmatched_or_ambiguous": 3281,
+      "multi_drug_no_relation": 113
+    },
+    "usable_records": 2117,
+    "usable_groups": 389
+  },
+  "split_counts": {
+    "train": {
+      "records": 1471,
+      "groups": 272
+    },
+    "validation": {
+      "records": 319,
+      "groups": 58
+    },
+    "test": {
+      "records": 327,
+      "groups": 59
+    }
+  }
+}

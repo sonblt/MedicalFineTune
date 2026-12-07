@@ -1,0 +1,41 @@
+seed: 42
+source: glaucoma
+task_profile: medication_attributes_v1
+paths:
+  raw_source: data/raw/Glaucoma_Med_Dataset
+  processed: data/processed
+  manifest: data/data_manifest.json
+  artifacts: artifacts
+  reports: reports
+model:
+  primary_id: Qwen/Qwen2.5-1.5B-Instruct
+  fallback_id: Qwen/Qwen2.5-0.5B-Instruct
+  fallback_revision: 7ae557604adf67be50417f59c2c2f167def9a775
+  revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+  tokenizer_revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+  device: auto
+  max_length: 512
+  max_new_tokens: 256
+  lora:
+    r: 8
+    alpha: 16
+    dropout: 0.05
+    target_modules: [q_proj, v_proj]
+training:
+  epochs: 1
+  max_steps: 20
+  learning_rate: 0.0002
+  batch_size: 1
+  gradient_accumulation_steps: 4
+  smoke_examples: 8
+  smoke_steps: 1
+  use_qlora: true
+  gradient_checkpointing: true
+inference:
+  do_sample: false
+  temperature: 0.0
+split:
+  train_fraction: 0.70
+  validation_fraction: 0.15
+  test_fraction: 0.15
+

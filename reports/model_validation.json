@@ -1,0 +1,84 @@
+{
+  "records": 32,
+  "support": 10,
+  "json_schema_validity": 0.75,
+  "grounding_validity": 0.625,
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "record_exact_match": 0.40625,
+  "empty_gold_records": 22,
+  "empty_gold_false_positive_rate": 0.22727272727272727,
+  "invalid_output_records": 8,
+  "field_metrics": {
+    "name": {
+      "support": 10,
+      "precision": 0.4,
+      "recall": 0.4,
+      "f1": 0.4000000000000001
+    },
+    "dose": {
+      "support": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "route": {
+      "support": 6,
+      "precision": 0.2727272727272727,
+      "recall": 0.5,
+      "f1": 0.3529411764705882
+    },
+    "frequency": {
+      "support": 7,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "by_source": {
+    "glaucoma": {
+      "records": 32,
+      "support": 10,
+      "json_schema_validity": 0.75,
+      "grounding_validity": 0.625,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "record_exact_match": 0.40625,
+      "empty_gold_records": 22,
+      "empty_gold_false_positive_rate": 0.22727272727272727,
+      "invalid_output_records": 8,
+      "field_metrics": {
+        "name": {
+          "support": 10,
+          "precision": 0.4,
+          "recall": 0.4,
+          "f1": 0.4000000000000001
+        },
+        "dose": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "route": {
+          "support": 6,
+          "precision": 0.2727272727272727,
+          "recall": 0.5,
+          "f1": 0.3529411764705882
+        },
+        "frequency": {
+          "support": 7,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    }
+  },
+  "split": "validation",
+  "limit": 32,
+  "adapter": "artifacts/runs/20261207T104152Z/adapter",
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct"
+}

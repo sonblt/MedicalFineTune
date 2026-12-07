@@ -1,0 +1,28 @@
+{
+  "source": "glaucoma",
+  "note_files": 480,
+  "annotation_lines": 5520,
+  "parsed_annotation_rows": 5511,
+  "invalid_annotation_rows": 9,
+  "matched_note_groups": 389,
+  "labeled_rows": 2348,
+  "unique_matched_labeled_rows": 1000,
+  "match_histogram": {
+    "unique": 2230,
+    "ambiguous": 2045,
+    "unmatched": 1236
+  },
+  "label_counts": {
+    "***": 67,
+    "ADHERENCE": 217,
+    "DOSAGE": 27,
+    "DRUG": 2005,
+    "DRUG STOP": 80,
+    "DRUG USE": 894,
+    "DURATION": 19,
+    "FREQUENCY": 1578,
+    "ROUTE": 1574,
+    "STRENGTH": 63
+  },
+  "annotation_sha256": "040e5361f1466999eea1cadd339e29d6d2aa78bb46fab3a67d777e9b2aec2744"
+}
